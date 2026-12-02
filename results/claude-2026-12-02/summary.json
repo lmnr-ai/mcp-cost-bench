@@ -1,0 +1,27 @@
+{
+  "laminar": {
+    "spend": 7.380836800000001,
+    "tokens": 6.443133,
+    "calls": 347,
+    "mb": 1.128396,
+    "seconds": 75.39660672898754,
+    "correct": 20
+  },
+  "upstream": {
+    "agent": "claude",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "code_mode": "off",
+    "source": "laminar",
+    "correct": 20,
+    "attempts": 20,
+    "model_tokens": 6443133,
+    "model_spend_usd": 7.380836800000001,
+    "spend_per_correct_usd": 0.36904184000000007,
+    "mcp_calls": 347,
+    "mcp_response_bytes": 1128396,
+    "median_seconds": 75.39660672898754
+  },
+  "isolation_passed": true
+}

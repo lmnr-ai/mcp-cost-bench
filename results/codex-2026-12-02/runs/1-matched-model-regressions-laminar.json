@@ -1,0 +1,162 @@
+{
+  "source": "laminar",
+  "trial": 1,
+  "case": "matched-model-regressions",
+  "codexSessionId": "01a2371a-b652-7c91-8c74-f5fa558db8a0",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 7,
+  "prompt": "The connected Laminar project contains the support data.\nUse the connected observability tools. The archive window is [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAcross retail support tasks that both GPT-4.1 and o4-mini ran, which tasks got both more expensive and less reliable with o4-mini? Use matched task IDs and compare all recorded conversations per model for each task. Reliability here means a conversation had no support-agent tool results with a recorded error flag. Rank qualifying tasks by the increase in mean recorded support-agent spend per conversation. Give the exact total number of qualifying tasks and the five largest increases, with each task ID, number of error-free conversations per model, and mean spend increase in USD.",
+  "answer": {
+    "qualifying_tasks": 17,
+    "top_tasks": [
+      {
+        "task_id": "99",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.057133525
+      },
+      {
+        "task_id": "111",
+        "gpt41_error_free": 3,
+        "o4mini_error_free": 2,
+        "mean_spend_increase_usd": 0.036269725
+      },
+      {
+        "task_id": "98",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.028712475
+      },
+      {
+        "task_id": "3",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.024842675
+      },
+      {
+        "task_id": "28",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.02435025
+      }
+    ],
+    "note": "Each model ran four recorded conversations for each of the 114 matched retail tasks. A conversation counted as error-free if none of its support-agent tool results had is_error set to true."
+  },
+  "final": "{\n  \"qualifying_tasks\": 17,\n  \"top_tasks\": [\n    {\n      \"task_id\": \"99\",\n      \"gpt41_error_free\": 4,\n      \"o4mini_error_free\": 3,\n      \"mean_spend_increase_usd\": 0.057133525\n    },\n    {\n      \"task_id\": \"111\",\n      \"gpt41_error_free\": 3,\n      \"o4mini_error_free\": 2,\n      \"mean_spend_increase_usd\": 0.036269725\n    },\n    {\n      \"task_id\": \"98\",\n      \"gpt41_error_free\": 4,\n      \"o4mini_error_free\": 3,\n      \"mean_spend_increase_usd\": 0.028712475\n    },\n    {\n      \"task_id\": \"3\",\n      \"gpt41_error_free\": 4,\n      \"o4mini_error_free\": 3,\n      \"mean_spend_increase_usd\": 0.024842675\n    },\n    {\n      \"task_id\": \"28\",\n      \"gpt41_error_free\": 4,\n      \"o4mini_error_free\": 3,\n      \"mean_spend_increase_usd\": 0.02435025\n    }\n  ],\n  \"note\": \"Each model ran four recorded conversations for each of the 114 matched retail tasks. A conversation counted as error-free if none of its support-agent tool results had is_error set to true.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.122411,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T14:13:47.064379+00:00",
+  "seconds": 91.73916100000497,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 18,
+  "mcpResponseBytes": 80529,
+  "usage": {
+    "input_tokens": 159254,
+    "cached_input_tokens": 132405,
+    "cache_write_input_tokens": 26825,
+    "output_tokens": 4206,
+    "reasoning_output_tokens": 793
+  },
+  "modelRequests": 8,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

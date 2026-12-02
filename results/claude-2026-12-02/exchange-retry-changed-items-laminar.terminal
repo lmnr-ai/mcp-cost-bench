@@ -1,0 +1,35 @@
+      "dc8cdd03-7bff-47d3-ac09-e221cbe4e4fa",
+      "7d505c61-cc9e-473d-80ab-a1cceef0d15f",
+      "489c241d-ca6a-4d47-a04e-2446027f62b9",
+      "1d959334-d883-4e46-8ef7-5df539e1b734",
+      "cdbe402d-b5cc-4fde-b60e-efa1b34d94d1",
+      "1d67f5e1-d262-4214-9e39-a73237b99980",
+      "e0a9f6d4-bf05-4071-85c0-91b863a00f1c",
+      "2c6b2e8c-8337-4829-af29-54fbdb97984d",
+      "ec9b7579-b72e-4560-8b9e-7209af6bb5bc"
+    ],
+    "example": {
+      "trace_id": "dc8cdd03-7bff-47d3-ac09-e221cbe4e4fa",
+      "order_id": "#W4316152",
+      "returned_before": ["7292993796", "7292993796"],
+      "returned_after": ["7292993796"],
+      "replacement_before": ["3761330360", "9647374798"],
+      "replacement_after": ["3761330360"]
+    },
+    "note": "Scope: retail traces whose start time falls in [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z). 1,824 retail traces;
+  619 exchange_delivered_order_items calls. A call failed if its output had is_error=true (113 calls). Calls on the same order within a
+  trace were ordered by message_index, with start_time as a tie-breaker. For each (trace, order), the first success that came after a
+  failure was compared to the latest failure before it. Returned-item lists and replacement-item lists were compared as separate
+  multisets: order ignored, quantities kept. A trace matched if either list differed. Spend is the trace metadata field agent_cost_usd,
+  which equals traces.total_cost for every matching trace. The trace_ids are sorted by spend, highest first. The top trace (dc8cdd03…,
+  $0.339765) is only $0.00084 above the next one (7d505c61…, $0.338925), which also involves #W4316152. In the top trace, the failure
+  at message_index 19 was 'Insufficient gift card balance to pay for the price difference', and the successful retry was at
+  message_index 27. All requested results were available."
+  }
+
+✻ Cooked for 1m 14s · done 2:18 PM
+                                                                                                ✔ Update installed · restart to apply
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)

@@ -1,0 +1,35 @@
+
+
+⏺ Totals computed. Quick sanity check on reservations with more than one negative credit-card entry before finalizing.
+
+  Called observability
+
+⏺ Across the airline conversations in the window, credit cards were credited $334,982 in 136 conversations and gift cards $175,619 in
+  83 conversations.
+
+  {
+    "credit_card": {
+      "conversations": 136,
+      "credited_usd": 334982
+    },
+    "gift_card": {
+      "conversations": 83,
+      "credited_usd": 175619
+    },
+    "note": "There are 306 cancel_reservation tool calls in airline conversations in the window (each trace is one conversation). All
+  306 succeeded (is_error false, status 'cancelled'). None of them repeats a conversation and reservation pair, so the 'first
+  successful cancellation' rule removed nothing; it was still applied by earliest start time. Credits are the negative entries in the
+  tool result's payment history, taken as absolute values and grouped by the start of the payment ID (credit_card_ or gift_card_).
+  Credit cards had 200 negative entries across 188 reservations; gift cards had 118 entries across 118 reservations. Some reservations
+  had two payments and both were refunded, so both negative entries count. No certificate or other payment method had a negative entry.
+  All amounts are whole USD. A conversation with credits on both methods is counted under each. Each airline task was run with four
+  models, so the same reservation can be credited in several different conversations; these totals are credits recorded by the tool,
+  not unique real-world refunds."
+  }
+
+✻ Cooked for 1m 4s · done 2:29 PM
+                                                                                                ✔ Update installed · restart to apply
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ break it down by model too
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)

@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 41204,
+  "source": "laminar",
+  "case": "redundant-retail-order-lookups",
+  "session": "e61ac7de-f6e3-4259-a714-4e18c6730268",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 67.880001292011,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 16,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 15
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "conversations": 112,
+    "additional_lookups": 143,
+    "spend_usd": 31.509822,
+    "note": "Retail conversations (traces) starting in the archive window; each trace is one conversation (no session IDs recorded; 456 task/trial pairs run once with each of 4 models = 1,824 conversations). Counted get_order_details calls made by the support agent that succeeded; the 119 lookups returning 'Error: Order not found' were excluded. Grouped by conversation and the order ID returned; each successful lookup after the first per conversation and order counts as additional. Spend is the full recorded cost of the 112 conversations (USD), the same from trace total_cost, agent_cost_usd metadata and the sum of the agent's LLM calls."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 238739,
+    "cache_creation_input_tokens": 27024,
+    "output_tokens": 6643
+  },
+  "cost": 0.31583180000000005,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

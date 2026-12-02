@@ -1,0 +1,35 @@
+
+⏺ I'm checking how tool errors are recorded. No span is marked with error status, so I'm looking at the tool outputs and attributes
+  instead.
+
+  Called observability 8 times
+
+⏺ Parallel tool calls share a timestamp, so I'll order failures by message_index. Next I'm computing the first failed tool for each
+  retail conversation.
+
+  Called observability 3 times
+
+⏺ I found 446 retail conversations with at least one failed support-agent tool call, out of 1,824 retail conversations in the window.
+  These are the three first-failing tools with the most spend:
+
+  {
+    "tools": [
+      {"tool": "find_user_id_by_email", "conversations": 109, "spend_usd": 17.780825},
+      {"tool": "exchange_delivered_order_items", "conversations": 96, "spend_usd": 10.534094},
+      {"tool": "return_delivered_order_items", "conversations": 62, "spend_usd": 7.403891}
+    ],
+    "note": "Covers 1,824 retail conversations (traces with metadata domain = retail) that started in [2026-11-30T07:41:13.030Z,
+  2026-11-30T16:04:32.489Z). No span is marked with error status, so a tool error is a TOOL span requested by the assistant whose
+  output has is_error = true. That gives 624 failed calls across 446 conversations, and every output starting with 'Error' is flagged
+  is_error. Each conversation goes to its earliest failed tool call by message_index, with start time as a tiebreak. Message order is
+  used instead of timestamps because parallel tool calls share a timestamp, which put the wrong tool first in 5 conversations. Spend is
+  the whole conversation's recorded support-agent cost (metadata agent_cost_usd, which equals the trace total_cost), not just the
+  failed call. Next by spend: modify_pending_order_items (37 conversations, $6.015950) and get_order_details (74, $3.839505)."
+  }
+
+✻ Cogitated for 1m 14s · done 2:32 PM
+                                                                                                ✔ Update installed · restart to apply
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)

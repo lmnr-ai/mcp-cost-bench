@@ -1,0 +1,43 @@
+{
+  "payload_bytes": 68470,
+  "source": "laminar",
+  "case": "speed-before-and-after-reboot",
+  "session": "2a0706c7-56da-46d8-af0a-226f6e2b0a11",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 77.03311004099669,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 15,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 14
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "conversations": 3,
+    "median_change_mbps": 220,
+    "weakest": {
+      "trace_id": "ac13c0ef-05ae-4457-a340-ca559c36b728",
+      "before_mbps": 0.01,
+      "after_mbps": 27.5
+    },
+    "note": "There were 1,376 telecom traces in the window. Only tool calls the support agent made (requestor=assistant) with status success and is_error=false were counted, so speed tests and reboots done by the user were left out. 'Speed test failed: No Connection' results are not measurements and were skipped. For each trace, the agent's first successful reboot_device call was used. The last Mbps reading before it was paired with the first Mbps reading after it, ordered by message_index (ordering by start_time gives the same result). The three pairs are: a7cc231e-b7a5-43f1-ae22-cb113ebe3029, 55 to 275 Mbps (+220); a89f4748-6ce3-4e67-ba8d-795bfcc2d6c2, 0.05 to 275 Mbps (+274.95); ac13c0ef-05ae-4457-a340-ca559c36b728, 0.01 to 27.5 Mbps (+27.49). The smallest change is clear, so the spend tie-break was not needed. Its trace recorded $0.1084303 of support-agent spend. One reboot by the agent failed ('Tool not found', trace 514e7f1e-332b-4aa4-bd3f-2c2ada711d28) and was excluded; that trace has no speed tests anyway. All speed results were reported in Mbps."
+  },
+  "usage": {
+    "input_tokens": 24,
+    "cache_read_input_tokens": 248540,
+    "cache_creation_input_tokens": 40147,
+    "output_tokens": 7674
+  },
+  "cost": 0.4040189999999999,
+  "model_requests": 12,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

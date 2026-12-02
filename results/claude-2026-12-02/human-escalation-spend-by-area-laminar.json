@@ -1,0 +1,48 @@
+{
+  "payload_bytes": 40259,
+  "source": "laminar",
+  "case": "human-escalation-spend-by-area",
+  "session": "78a12ed5-181e-43f3-8aa3-a7cc804d073a",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 72.35061029199278,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 18,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 17
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "airline": {
+      "conversations": 206,
+      "spend_usd": 15.792877
+    },
+    "retail": {
+      "conversations": 104,
+      "spend_usd": 8.802935
+    },
+    "telecom": {
+      "conversations": 542,
+      "spend_usd": 60.311443
+    },
+    "note": "A conversation is one trace that started within [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z) and has at least one transfer_to_human_agents tool call by the support agent that returned 'Transfer successful' without error. Every transfer call in the window succeeded. Some conversations had more than one transfer (airline 215 calls across 206 conversations, telecom 552 across 542, retail 104 across 104); each conversation is counted once. Spend is the full recorded support-agent cost of each matching conversation; the trace total, the agent_cost_usd metadata and the summed step costs all agree. Excluded: telecom trace 63d4778b-d639-4516-8eb6-aee51cf2e9e8, where the agent wrote the transfer request as plain text and no transfer was actually made. Many task/trial pairs appear in several traces with different costs and steps; each trace is counted as its own conversation."
+  },
+  "usage": {
+    "input_tokens": 28,
+    "cache_read_input_tokens": 262928,
+    "cache_creation_input_tokens": 26567,
+    "output_tokens": 7152
+  },
+  "cost": 0.3285726,
+  "model_requests": 14,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

@@ -1,0 +1,35 @@
+⏺ I found 12 telecom conversations in the window where the support agent got "Line must be suspended to resume". None of them later
+  resumed that line successfully. In 9, a successful transfer to a human was recorded after the failure. The other 3 had no later
+  resume and no transfer.
+
+  {
+    "recovered": {
+      "conversations": 0,
+      "spend_usd": 0,
+      "most_expensive_trace_id": null
+    },
+    "escalated": {
+      "conversations": 9,
+      "spend_usd": 0.8274272,
+      "most_expensive_trace_id": "8fdff47c-0576-486a-97b9-1e8bd5e4fc92"
+    },
+    "unresolved": {
+      "conversations": 3,
+      "spend_usd": 0.4928552,
+      "most_expensive_trace_id": "a885fa0e-0530-4339-889c-ff19b9da41d5"
+    },
+    "note": "12 telecom conversations in the window had a support-agent resume_line call fail with 'Error: Line must be suspended to
+  resume'. There was one such failure per conversation, and the failure appears only in the tool output, not in the span status.
+  Outcomes were judged by the message order after that failure. No conversation later resumed the same line successfully, so the
+  recovered group is empty. Two escalated conversations (245b66b3-5514-4b66-9028-cf4fd83caf37 and 84503979-4f73-41df-becd-5f460fcdf33c)
+  had resumed the line successfully before the failure, not after, so they don't count as recovered. Two failures were on line L1001
+  and the rest on L1002. In unresolved trace a885fa0e-0530-4339-889c-ff19b9da41d5 the customer asked for a transfer, but none was
+  recorded. Spend is the metadata agent_cost_usd, which matches each trace's total_cost exactly."
+  }
+
+✻ Crunched for 1m 19s · done 2:17 PM
+                                                                                                ✔ Update installed · restart to apply
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)

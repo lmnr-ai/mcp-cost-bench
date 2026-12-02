@@ -1,0 +1,38 @@
+{
+  "payload_bytes": 41862,
+  "source": "laminar",
+  "case": "no-service-escalations",
+  "session": "f021640f-f41f-4a15-9c41-83a6daf7bd4b",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 64.83489987498615,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 19,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 18
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "conversations": 130,
+    "spend_usd": 11.9557351,
+    "note": "130 telecom conversations match both conditions, with $11.9557351 in total support-agent spend. Each trace is one conversation (all 4,000 trace IDs in the window are distinct, with no duplicate conversations), and each one is counted once. A conversation counts if at least one customer message contains 'no service' (case-insensitive) and the support agent called transfer_to_human_agents and got 'Transfer successful' with is_error=false. All 552 telecom transfer calls were made by the support agent, and all of them succeeded. Spend is the sum of each trace's recorded cost; the agent_cost_usd metadata and the summed assistant LLM-call costs give the same total."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 226422,
+    "cache_creation_input_tokens": 26296,
+    "output_tokens": 6068
+  },
+  "cost": 0.2982284,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

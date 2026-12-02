@@ -1,0 +1,27 @@
+{
+  "laminar": {
+    "spend": 2.4708666999999997,
+    "tokens": 3.470743,
+    "calls": 303,
+    "mb": 3.008211,
+    "seconds": 74.00697004150425,
+    "correct": 19
+  },
+  "upstream": {
+    "agent": "codex",
+    "models": [
+      "gpt-6.2-sol"
+    ],
+    "code_mode": "on",
+    "source": "laminar",
+    "correct": 19,
+    "attempts": 20,
+    "model_tokens": 3470743,
+    "model_spend_usd": 2.4708666999999997,
+    "spend_per_correct_usd": 0.13004561578947368,
+    "mcp_calls": 303,
+    "mcp_response_bytes": 3008211,
+    "median_seconds": 74.00697004150425
+  },
+  "isolation_passed": true
+}

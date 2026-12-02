@@ -1,0 +1,102 @@
+{
+  "cancellation-after-flight-change": {
+    "trace_id": "95bb18e3-1c24-58ce-a3c4-f4631d474bea",
+    "correct": true,
+    "spans": 38
+  },
+  "cancellation-credits-by-payment-method": {
+    "trace_id": "65006b33-64ed-59b6-84d3-d045c1b2be9c",
+    "correct": true,
+    "spans": 25
+  },
+  "concentrated-model-spend": {
+    "trace_id": "0a5129f1-5d72-57a7-88a7-1641565bf547",
+    "correct": true,
+    "spans": 22
+  },
+  "exchange-retry-changed-items": {
+    "trace_id": "e46810d8-870b-59ea-a644-5fcda31b40eb",
+    "correct": true,
+    "spans": 29
+  },
+  "expensive-retail-first-failures": {
+    "trace_id": "40ed6e8a-e4ae-5d56-a26d-7bc21506358e",
+    "correct": true,
+    "spans": 30
+  },
+  "human-escalation-spend-by-area": {
+    "trace_id": "0503b052-1135-5da0-a611-89d38b5a2142",
+    "correct": true,
+    "spans": 24
+  },
+  "line-resume-outcomes": {
+    "trace_id": "411c62ff-90b4-5cd5-8614-3bd603dc1a37",
+    "correct": true,
+    "spans": 21
+  },
+  "matched-model-regressions": {
+    "trace_id": "cdf49439-7c8f-56cd-87a6-8c2b1421cbef",
+    "correct": true,
+    "spans": 34
+  },
+  "multi-tool-failures-without-escalation": {
+    "trace_id": "cab3681f-b78e-5fd7-b39b-7c74867eeaa4",
+    "correct": true,
+    "spans": 28
+  },
+  "multiple-cancellations": {
+    "trace_id": "d4ceb329-64ad-5570-b1dc-90b8256ea29b",
+    "correct": true,
+    "spans": 41
+  },
+  "no-connection-spend": {
+    "trace_id": "7f0ce21d-96c6-5a21-9c76-c771dc4e9c5b",
+    "correct": false,
+    "spans": 17
+  },
+  "no-service-escalations": {
+    "trace_id": "311aba44-af06-59ae-9e90-dee4de92c678",
+    "correct": true,
+    "spans": 48
+  },
+  "redundant-retail-order-lookups": {
+    "trace_id": "1f23a35c-ae38-5077-9d8c-b8341bdb9695",
+    "correct": true,
+    "spans": 23
+  },
+  "refund-attribution-audit": {
+    "trace_id": "8f9c5b97-cd85-506a-b999-87e6e0d6523a",
+    "correct": true,
+    "spans": 44
+  },
+  "repeat-payment-request-errors": {
+    "trace_id": "8a3abb9a-c9d4-52ac-836a-c4d19129999e",
+    "correct": true,
+    "spans": 32
+  },
+  "retail-task-error-coverage": {
+    "trace_id": "1e280316-f378-578a-9c9d-d9456e4c3d6b",
+    "correct": true,
+    "spans": 28
+  },
+  "speed-before-and-after-reboot": {
+    "trace_id": "6a3810ec-eb8e-59d4-bd46-1eed99cbf18f",
+    "correct": true,
+    "spans": 35
+  },
+  "spend-after-non-delivered-return-error": {
+    "trace_id": "b3604054-8b55-5b14-a529-c6bae8b6f5f2",
+    "correct": true,
+    "spans": 25
+  },
+  "tool-retry-latency-tail": {
+    "trace_id": "284fcf2a-cd0b-5197-9674-cc1bb61cb54b",
+    "correct": true,
+    "spans": 31
+  },
+  "wrong-item-return-or-exchange": {
+    "trace_id": "c846df4c-2fa9-5118-a47d-5d37dba19de6",
+    "correct": true,
+    "spans": 26
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "payload_bytes": 0,
+  "source": "laminar",
+  "case": "cache-warmup",
+  "session": "0dc5e02f-7f7f-4bcd-8bec-caa1fb2c62ff",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 3.105388791009318,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 0,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {},
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 1480,
+  "answer": {
+    "ready": true
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_read_input_tokens": 1480,
+    "cache_creation_input_tokens": 2359,
+    "output_tokens": 9
+  },
+  "cost": 0.012279,
+  "model_requests": 1,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

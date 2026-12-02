@@ -1,0 +1,124 @@
+{
+  "source": "laminar",
+  "trial": 1,
+  "case": "tool-retry-latency-tail",
+  "codexSessionId": "01a2371c-1c4e-7d21-9731-61bb22f9be58",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 7,
+  "prompt": "The connected Laminar project contains the support data.\nUse the connected observability tools. The archive window is [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAmong telecom conversations with a failed support-agent tool call, take the first failed tool call in each conversation. Compare conversations where that same tool later succeeded with conversations where it never succeeded after that failure. Use the recorded error flag for tool results. For each cohort, report the exact conversation count, p95 end-to-end duration in seconds, and total recorded support-agent spend. Use nearest-rank p95.",
+  "answer": {
+    "later_success": {
+      "conversations": 28,
+      "p95_seconds": 211.267,
+      "spend_usd": 3.8744069
+    },
+    "no_later_success": {
+      "conversations": 53,
+      "p95_seconds": 1517.191,
+      "spend_usd": 10.6606193
+    },
+    "note": "I used the recorded is_error flag and message order for support-agent calls. The nearest-rank p95 trace was f5ffc7d2-66c4-47ca-bcef-a0022886ac2f for later success and d4ba94b7-2221-4069-bf55-687ff4841341 for no later success."
+  },
+  "final": "{\n  \"later_success\": {\n    \"conversations\": 28,\n    \"p95_seconds\": 211.267,\n    \"spend_usd\": 3.8744069\n  },\n  \"no_later_success\": {\n    \"conversations\": 53,\n    \"p95_seconds\": 1517.191,\n    \"spend_usd\": 10.6606193\n  },\n  \"note\": \"I used the recorded is_error flag and message order for support-agent calls. The nearest-rank p95 trace was f5ffc7d2-66c4-47ca-bcef-a0022886ac2f for later success and d4ba94b7-2221-4069-bf55-687ff4841341 for no later success.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.1467935,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T14:15:18.806859+00:00",
+  "seconds": 105.62009775001206,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": true
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 15,
+  "mcpResponseBytes": 144130,
+  "usage": {
+    "input_tokens": 185567,
+    "cached_input_tokens": 153130,
+    "cache_write_input_tokens": 32413,
+    "output_tokens": 5040,
+    "reasoning_output_tokens": 1386
+  },
+  "modelRequests": 8,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

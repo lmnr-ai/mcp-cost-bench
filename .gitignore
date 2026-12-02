@@ -1,0 +1,10 @@
+.env
+vendor/
+tools/
+data/
+results/*/home/
+results/*/agent-workdir/
+node_modules/
+__pycache__/
+.idea/
+archive/

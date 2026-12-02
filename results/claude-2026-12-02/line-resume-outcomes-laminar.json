@@ -1,0 +1,51 @@
+{
+  "payload_bytes": 88901,
+  "source": "laminar",
+  "case": "line-resume-outcomes",
+  "session": "463697e9-7743-48e3-b787-808a83020d5a",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 79.91691800000262,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 14,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 13
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "recovered": {
+      "conversations": 0,
+      "spend_usd": 0,
+      "most_expensive_trace_id": null
+    },
+    "escalated": {
+      "conversations": 9,
+      "spend_usd": 0.8274272,
+      "most_expensive_trace_id": "8fdff47c-0576-486a-97b9-1e8bd5e4fc92"
+    },
+    "unresolved": {
+      "conversations": 3,
+      "spend_usd": 0.4928552,
+      "most_expensive_trace_id": "a885fa0e-0530-4339-889c-ff19b9da41d5"
+    },
+    "note": "12 telecom conversations in the window had a support-agent resume_line call fail with 'Error: Line must be suspended to resume'. There was one such failure per conversation, and the failure appears only in the tool output, not in the span status. Outcomes were judged by the message order after that failure. No conversation later resumed the same line successfully, so the recovered group is empty. Two escalated conversations (245b66b3-5514-4b66-9028-cf4fd83caf37 and 84503979-4f73-41df-becd-5f460fcdf33c) had resumed the line successfully before the failure, not after, so they don't count as recovered. Two failures were on line L1001 and the rest on L1002. In unresolved trace a885fa0e-0530-4339-889c-ff19b9da41d5 the customer asked for a transfer, but none was recorded. Spend is the metadata agent_cost_usd, which matches each trace's total_cost exactly."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 285427,
+    "cache_creation_input_tokens": 53657,
+    "output_tokens": 7458
+  },
+  "cost": 0.47463439999999996,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

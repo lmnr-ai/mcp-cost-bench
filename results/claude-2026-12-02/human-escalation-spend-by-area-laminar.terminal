@@ -1,0 +1,35 @@
+
+
+  Called observability 3 times
+
+⏺ I found 852 conversations with a successful transfer to a human: 206 in airline, 104 in retail and 542 in telecom. Each transfer was
+  a transfer_to_human_agents tool call by the support agent that returned "Transfer successful" with no error. Every transfer call in
+  the window succeeded.
+
+  Things worth knowing:
+  - Spend is the full recorded support-agent cost of each matching conversation, not just the transfer step. Three sources agree on it:
+    the trace total, the agent_cost_usd metadata field, and the sum of the individual steps.
+  - One telecom conversation is excluded (63d4778b-d639-4516-8eb6-aee51cf2e9e8). The agent wrote the transfer request as plain text and
+    told the customer they were being transferred, but no transfer was actually made.
+  - Conversations are counted by trace. Many task/trial pairs appear in several separate traces with different costs and steps. I
+    treated each trace as its own conversation.
+
+  {
+    "airline": {"conversations": 206, "spend_usd": 15.792877},
+    "retail": {"conversations": 104, "spend_usd": 8.802935},
+    "telecom": {"conversations": 542, "spend_usd": 60.311443},
+    "note": "A conversation is one trace that started within [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z) and has at least one
+  transfer_to_human_agents tool call by the support agent that returned 'Transfer successful' without error. Every transfer call in the
+  window succeeded. Some conversations had more than one transfer (airline 215 calls across 206 conversations, telecom 552 across 542,
+  retail 104 across 104); each conversation is counted once. Spend is the full recorded support-agent cost of each matching
+  conversation; the trace total, the agent_cost_usd metadata and the summed step costs all agree. Excluded: telecom trace
+  63d4778b-d639-4516-8eb6-aee51cf2e9e8, where the agent wrote the transfer request as plain text and no transfer was actually made.
+  Many task/trial pairs appear in several traces with different costs and steps; each trace is counted as its own conversation."
+  }
+
+✻ Worked for 1m 12s · done 2:27 PM
+                                                                                                ✔ Update installed · restart to apply
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)

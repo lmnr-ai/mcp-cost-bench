@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 44888,
+  "source": "laminar",
+  "case": "retail-task-error-coverage",
+  "session": "b1925f54-5589-41e3-b460-f862fa6c4e26",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 58.82475241602515,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 15,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 14
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "tasks": 83,
+    "conversations": 446,
+    "spend_usd": 48.9472254,
+    "note": "Scope: all retail support conversations that started inside the window (1,824 conversations, 114 tasks). Every retail span has status 'success', so span status shows no tool errors. Instead, I counted a support-agent tool error as any tool call whose output has is_error=true. All retail tool calls were made by the support agent. There were 624 erroring tool calls, such as 'Error: User not found', 'Error: Order not found' and 'Error: Non-delivered order cannot be exchanged'. They fall in 446 distinct conversations, and each conversation counts once. Spend is the sum of the agent_cost_usd field on those 446 conversations, and it matches each conversation's recorded total cost exactly. Each retail task/trial pair appears in 4 separate conversations with different costs and times. I treated these as separate runs, not duplicates, so all were counted."
+  },
+  "usage": {
+    "input_tokens": 24,
+    "cache_read_input_tokens": 202614,
+    "cache_creation_input_tokens": 28081,
+    "output_tokens": 5469
+  },
+  "cost": 0.29040380000000005,
+  "model_requests": 12,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

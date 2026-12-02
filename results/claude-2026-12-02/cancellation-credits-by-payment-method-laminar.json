@@ -1,0 +1,44 @@
+{
+  "payload_bytes": 44762,
+  "source": "laminar",
+  "case": "cancellation-credits-by-payment-method",
+  "session": "0eaee1b1-8525-44e8-a4e5-3da8be3c512c",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 66.27635508301319,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 18,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 17
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "credit_card": {
+      "conversations": 136,
+      "credited_usd": 334982
+    },
+    "gift_card": {
+      "conversations": 83,
+      "credited_usd": 175619
+    },
+    "note": "There are 306 cancel_reservation tool calls in airline conversations in the window (each trace is one conversation). All 306 succeeded (is_error false, status 'cancelled'). None of them repeats a conversation and reservation pair, so the 'first successful cancellation' rule removed nothing; it was still applied by earliest start time. Credits are the negative entries in the tool result's payment history, taken as absolute values and grouped by the start of the payment ID (credit_card_ or gift_card_). Credit cards had 200 negative entries across 188 reservations; gift cards had 118 entries across 118 reservations. Some reservations had two payments and both were refunded, so both negative entries count. No certificate or other payment method had a negative entry. All amounts are whole USD. A conversation with credits on both methods is counted under each. Each airline task was run with four models, so the same reservation can be credited in several different conversations; these totals are credits recorded by the tool, not unique real-world refunds."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 248636,
+    "cache_creation_input_tokens": 29535,
+    "output_tokens": 6236
+  },
+  "cost": 0.3222262,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

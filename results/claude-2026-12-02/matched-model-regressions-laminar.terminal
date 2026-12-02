@@ -1,0 +1,35 @@
+  model per task.
+
+  {
+    "qualifying_tasks": 17,
+    "top_tasks": [
+      {"task_id": "99",  "gpt41_error_free": 4, "o4mini_error_free": 3, "mean_spend_increase_usd": 0.057133525},
+      {"task_id": "111", "gpt41_error_free": 3, "o4mini_error_free": 2, "mean_spend_increase_usd": 0.036269725},
+      {"task_id": "98",  "gpt41_error_free": 4, "o4mini_error_free": 3, "mean_spend_increase_usd": 0.028712475},
+      {"task_id": "3",   "gpt41_error_free": 4, "o4mini_error_free": 3, "mean_spend_increase_usd": 0.024842675},
+      {"task_id": "28",  "gpt41_error_free": 4, "o4mini_error_free": 3, "mean_spend_increase_usd": 0.02435025}
+    ],
+    "note": "Scope: retail traces that start inside [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z), 1,824 in total. That is 114
+  tasks, each run 4 times by each of 4 models. Each conversation used only one model: gpt-4.1-2025-04-14 or o4-mini-2025-04-16 for the
+  two compared here. All 114 retail tasks have conversations from both models (4 each), so every task ID is matched. Spend is the trace
+  metadata agent_cost_usd, which equals the trace total_cost for every retail trace. A conversation counts as error-free if none of
+  its support-agent tool results (TOOL spans with requestor='assistant') has is_error=true. A task qualifies if o4-mini's mean spend
+  per conversation is strictly higher than GPT-4.1's and o4-mini's error-free rate is strictly lower. Ties do not count. Qualifying
+  tasks ranked by spend increase: 99, 111, 98, 3, 28, 104, 29, 100, 10, 88, 11, 69, 22, 96, 31, 25, 13. The last few increases are very
+  small: task 13 is about $0.0000077 and task 25 about $0.000046. No requested result was unavailable."
+  }
+
+  How I counted:
+  - Reliability: a conversation counts as error-free if none of the support agent's tool results has is_error set to true. Tool results
+    from the simulated customer are excluded. No tool span had an error status, so is_error is the only error flag in the data.
+  - Spend: I used each conversation's recorded agent_cost_usd. It matches the trace's total cost exactly for every retail conversation.
+  - Qualifying: o4-mini's mean spend per conversation is strictly higher than GPT-4.1's, and it has strictly fewer error-free
+    conversations. Every task had exactly 4 conversations per model, so comparing counts is the same as comparing rates.
+  - Time window: every trace starts and ends inside the archive window.
+
+✻ Baked for 1m 9s · done 2:15 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ run the same comparison for airline and telecom
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)

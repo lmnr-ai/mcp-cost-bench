@@ -1,0 +1,99 @@
+{
+  "source": "laminar",
+  "trial": 1,
+  "case": "line-resume-outcomes",
+  "codexSessionId": "01a2371d-b8f7-7100-bd11-c3500810b60c",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The connected Laminar project contains the support data.\nUse the connected observability tools. The archive window is [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFor telecom conversations where the support agent got \"Line must be suspended to resume\" when trying to resume a line, what happened after the first such failure? Count a conversation as recovered if the support agent later successfully resumed that same line. Otherwise, count it as escalated if a successful transfer to a human was recorded after the failure, or as unresolved if neither happened. For each outcome give the exact count, total recorded support-agent spend, and the trace ID of the highest-spend conversation. If a group is empty, give zero count and spend and a null trace ID.",
+  "answer": {
+    "recovered": {
+      "conversations": 0,
+      "spend_usd": 0,
+      "most_expensive_trace_id": null
+    },
+    "escalated": {
+      "conversations": 9,
+      "spend_usd": 0.8274272,
+      "most_expensive_trace_id": "8fdff47c-0576-486a-97b9-1e8bd5e4fc92"
+    },
+    "unresolved": {
+      "conversations": 3,
+      "spend_usd": 0.4928552,
+      "most_expensive_trace_id": "a885fa0e-0530-4339-889c-ff19b9da41d5"
+    },
+    "note": "Two escalated conversations had a successful resume before the first matching failure and a successful human transfer afterward. Spend is reported to seven decimal places to remove floating-point artifacts."
+  },
+  "final": "{\n  \"recovered\": {\n    \"conversations\": 0,\n    \"spend_usd\": 0,\n    \"most_expensive_trace_id\": null\n  },\n  \"escalated\": {\n    \"conversations\": 9,\n    \"spend_usd\": 0.8274272,\n    \"most_expensive_trace_id\": \"8fdff47c-0576-486a-97b9-1e8bd5e4fc92\"\n  },\n  \"unresolved\": {\n    \"conversations\": 3,\n    \"spend_usd\": 0.4928552,\n    \"most_expensive_trace_id\": \"a885fa0e-0530-4339-889c-ff19b9da41d5\"\n  },\n  \"note\": \"Two escalated conversations had a successful resume before the first matching failure and a successful human transfer afterward. Spend is reported to seven decimal places to remove floating-point artifacts.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.102457,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T14:17:04.435855+00:00",
+  "seconds": 43.96518412500154,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_laminar_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 9,
+  "mcpResponseBytes": 94220,
+  "usage": {
+    "input_tokens": 118036,
+    "cached_input_tokens": 90185,
+    "cache_write_input_tokens": 27833,
+    "output_tokens": 2382,
+    "reasoning_output_tokens": 662
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

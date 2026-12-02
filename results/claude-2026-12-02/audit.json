@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "checks": {
+    "sessions found": {
+      "ok": true,
+      "detail": "21 sessions"
+    },
+    "pinned CLI version throughout": {
+      "ok": true,
+      "detail": [
+        "2.1.332"
+      ]
+    },
+    "only benchmark tools used": {
+      "ok": true,
+      "detail": [
+        "ToolSearch",
+        "mcp__observability__get_sql_schema",
+        "mcp__observability__query_laminar_sql"
+      ]
+    },
+    "only the Laminar MCP server connected": {
+      "ok": true,
+      "detail": [
+        "observability"
+      ]
+    },
+    "no host context (email, org, git status)": {
+      "ok": true,
+      "detail": []
+    },
+    "no skills listed or loaded": {
+      "ok": true,
+      "detail": 0
+    },
+    "no CLAUDE.md loaded": {
+      "ok": true,
+      "detail": 0
+    },
+    "no memory files": {
+      "ok": true,
+      "detail": []
+    },
+    "no host config paths referenced": {
+      "ok": true,
+      "detail": 0
+    }
+  }
+}

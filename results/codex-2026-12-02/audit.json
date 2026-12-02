@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "checks": {
+    "sessions found": {
+      "ok": true,
+      "detail": "20 rollouts, 20 questions"
+    },
+    "API-key auth, no ChatGPT account": {
+      "ok": true,
+      "detail": "apikey"
+    },
+    "only Codex's bundled skills listed": {
+      "ok": true,
+      "detail": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer"
+      ]
+    },
+    "no AGENTS.md instructions": {
+      "ok": true,
+      "detail": ""
+    },
+    "only benchmark tools used": {
+      "ok": true,
+      "detail": []
+    },
+    "no host config paths referenced": {
+      "ok": true,
+      "detail": 0
+    }
+  }
+}

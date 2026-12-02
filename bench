@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+# The MCP cost-per-task benchmark (braintrustdata/mcp-trace-query) against Laminar.
+#
+#   ./bench setup                    install the pinned harness, agent CLIs and data into this folder
+#   ./bench seed                     load the 4,000 traces into the Laminar project and verify them
+#   ./bench run claude|codex         answer the 20 questions isolated from this machine, then audit,
+#       [--cases id1,id2]            score, and send the run to Laminar as traces
+#       [--out name] [--resume dir]
+#       [--check]                    only check the CLI, data and MCP connection; no model calls
+#       [--no-traces]                don't send this run to Laminar
+#   ./bench traces results/<run>     (re)send a saved run to Laminar as traces
+#
+# Your own Claude Code or Codex install, login and config are never used: the agent CLIs are pinned
+# installs under tools/, and every run gets a fresh empty HOME, API-key auth and a scrubbed environment.
+# Settings come from .env; Laminar defaults to the cloud (https://api.lmnr.ai).
+set -euo pipefail
+cd "$(dirname "$0")"
+ROOT="$PWD"
+
+UPSTREAM=https://github.com/braintrustdata/mcp-trace-query
+UPSTREAM_COMMIT=a59902bb14885d9eb2c74f001cf4aa4395146299
+CLAUDE_VERSION=2.1.332
+CODEX_VERSION=0.169.1
+
+HARNESS="$ROOT/vendor/mcp-trace-query"
+PY="$HARNESS/.venv/bin/python"
+FIXTURE="$ROOT/data/fixture-4000"
+
+load_env() {
+  [ -x "$PY" ] || { echo "run ./bench setup first" >&2; exit 1; }
+  [ -f .env ] || { echo "no .env: cp .env.example .env and fill it in" >&2; exit 1; }
+  set -a; source .env; set +a
+  : "${LMNR_PROJECT_API_KEY:?set LMNR_PROJECT_API_KEY in .env}"
+}
+
+setup() {
+  for bin in git uv pnpm node npm tmux python3; do
+    command -v "$bin" >/dev/null || { echo "missing: $bin" >&2; exit 1; }
+  done
+  # The upstream harness at the benchmarked commit, plus a Laminar source.
+  if [ ! -d "$HARNESS" ]; then
+    git clone -q "$UPSTREAM" "$HARNESS"
+    git -C "$HARNESS" checkout -q "$UPSTREAM_COMMIT"
+    git -C "$HARNESS" apply "$ROOT/src/laminar.patch"
+  fi
+  (cd "$HARNESS" && uv sync --locked --python 3.11 -q && pnpm install --frozen-lockfile --silent)
+  # The benchmarked CLI versions, installed here. Any claude or codex already on this machine is ignored.
+  [ -x tools/claude/node_modules/.bin/claude ] || npm install --prefix tools/claude --no-audit --no-fund -s "@anthropic-ai/claude-code@$CLAUDE_VERSION"
+  [ -x tools/codex/node_modules/.bin/codex ] || npm install --prefix tools/codex --no-audit --no-fund -s "@openai/codex@$CODEX_VERSION"
+  # 4,000 τ²-bench traces (133,062 spans) and the answer key, built from the pinned public exports (~600 MB).
+  if [ ! -f "$FIXTURE/fixture.jsonl" ]; then
+    (
+      cd "$HARNESS"
+      uv run python download_dataset.py "$ROOT/data/exports"
+      uv run python tau2_cohort.py "$ROOT/data/exports" "$FIXTURE" --traces 4000
+      anchor="$(uv run python -c 'from datetime import datetime,timedelta,timezone; print((datetime.now(timezone.utc)-timedelta(days=1)).isoformat())')"
+      NODE_OPTIONS=--max-old-space-size=4096 pnpm fixture "$ROOT/data/exports" "$FIXTURE" "$anchor" prepare
+      printf '%s\n' "$anchor" > "$FIXTURE/anchor.txt"
+    )
+  fi
+  echo "setup ok: claude $(tools/claude/node_modules/.bin/claude --version | cut -d' ' -f1), codex $(tools/codex/node_modules/.bin/codex --version | cut -d' ' -f2)"
+}
+
+seed() {
+  cp src/laminar_seed.ts "$HARNESS/"
+  (cd "$HARNESS" && NODE_OPTIONS=--max-old-space-size=4096 npx tsx laminar_seed.ts "$FIXTURE")
+  "$PY" src/check.py seed "$FIXTURE"
+}
+
+run() {
+  local agent="${1:-}"; shift || true
+  case "$agent" in
+    claude) : "${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in .env}" ;;
+    codex) : "${OPENAI_API_KEY:?set OPENAI_API_KEY in .env}" ;;
+    *) echo "usage: ./bench run claude|codex [--cases id1,id2] [--out name] [--resume dir] [--check] [--no-traces]" >&2; exit 1 ;;
+  esac
+  local cases="" name="$agent-$(date -u +%Y%m%dT%H%M%SZ)" resume="" check="" no_traces=""
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --cases) cases="$2"; shift 2 ;;
+      --out) name="$2"; shift 2 ;;
+      --resume) resume="$2"; shift 2 ;;  # an interrupted /tmp/mcpbench.* dir; answered questions are kept
+      --check) check=1; shift ;;
+      --no-traces) no_traces=1; shift ;;
+      *) echo "unknown argument: $1" >&2; exit 1 ;;
+    esac
+  done
+  local final="$ROOT/results/$name"
+  [ -e "$final" ] && { echo "$final exists; pick another --out" >&2; exit 1; }
+
+  # Keep the machine and display awake while this runs: sleep drops the MCP connections and skews runtimes.
+  # (A closed laptop lid still forces sleep.)
+  if command -v caffeinate >/dev/null; then caffeinate -dis -w $$ & fi
+
+  # Run in a temp dir outside any git repo: Claude Code puts the cwd's git status into context.
+  local out home
+  out="$(cd "${resume:-$(mktemp -d /tmp/mcpbench.XXXXXX)}" && pwd -P)"
+  home="$out/home"  # the agent's HOME: no ~/.claude, ~/.codex, plugins, skills, memory or hooks
+  mkdir -p "$home" && chmod 700 "$out" "$home"
+  [ -n "$check" ] && [ -z "$resume" ] && trap "rm -rf '$out'" EXIT  # a check leaves nothing behind
+  printf 'prefix=%s\n' "$home/.npm-global" > "$home/.npmrc"  # a CLI self-update can't touch the host
+  local safe_path="$ROOT/tools/codex/node_modules/.bin:$(dirname "$(command -v node)"):$(dirname "$(command -v tmux)"):/usr/bin:/bin:/usr/sbin:/sbin"
+
+  local auth
+  case "$agent" in
+    claude)
+      # Pre-answer the first-run screens: onboarding, "use this API key?", and trusting the workdir.
+      "$PY" -c 'import json, sys; json.dump({
+          "hasCompletedOnboarding": True, "theme": "dark", "autoUpdates": False, "autoUpdaterStatus": "disabled",
+          "customApiKeyResponses": {"approved": [sys.argv[3]], "rejected": []},
+          "projects": {sys.argv[2]: {"hasTrustDialogAccepted": True, "hasCompletedProjectOnboarding": True}},
+        }, open(sys.argv[1], "w"))' "$home/.claude.json" "$out/agent-workdir" "${ANTHROPIC_API_KEY: -20}"
+      auth=(ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" TAU2_CLAUDE_BIN="$ROOT/tools/claude/node_modules/.bin/claude")
+      ;;
+    codex)
+      mkdir -p "$home/.codex"
+      printf '%s' "$OPENAI_API_KEY" | env -i HOME="$home" CODEX_HOME="$home/.codex" PATH="$safe_path" codex login --with-api-key >/dev/null
+      auth=(CODEX_HOME="$home/.codex")
+      ;;
+  esac
+
+  local args=("$agent" --fixture "$FIXTURE" --output "$out" --sources laminar)
+  [ -n "$cases" ] && args+=(--cases "$cases")
+  [ -n "$check" ] && args+=(--check)
+  (
+    cd "$HARNESS"
+    env -i HOME="$home" PATH="$safe_path" TERM=xterm-256color LANG=en_US.UTF-8 TMPDIR="${TMPDIR:-/tmp}" \
+      LMNR_PROJECT_API_KEY="$LMNR_PROJECT_API_KEY" ${LAMINAR_BASE_URL:+LAMINAR_BASE_URL="$LAMINAR_BASE_URL"} \
+      ${TAU2_LAMINAR_MCP_URL:+TAU2_LAMINAR_MCP_URL="$TAU2_LAMINAR_MCP_URL"} \
+      TAU2_MCP_FIXTURE_DIR="$FIXTURE" "${auth[@]}" \
+      "$PY" -u run_benchmark.py "${args[@]}"
+  )
+  [ -n "$check" ] && { echo "check ok: ready to ./bench run $agent"; return; }
+
+  "$PY" src/check.py run "$agent" "$out"  # isolation audit, copy transcripts out, secret scan
+  mkdir -p results && mv "$out" "$final"
+  "$PY" src/report.py "$agent" "$final"
+  if [ -n "$no_traces" ]; then
+    echo "traces: not sent (--no-traces)"
+  elif ! grep -q '"passed": true' "$final/audit.json"; then
+    echo "traces: not sent, the isolation audit failed (see $final/audit.json)"
+  elif [ -z "${TRACES_LMNR_PROJECT_API_KEY:-}" ]; then
+    echo "traces: not sent (set TRACES_LMNR_PROJECT_API_KEY in .env, then ./bench traces results/$name)"
+  else
+    traces "$final"
+  fi
+}
+
+traces() {
+  : "${TRACES_LMNR_PROJECT_API_KEY:?set TRACES_LMNR_PROJECT_API_KEY in .env}"
+  "$PY" src/traces.py "${1:?usage: ./bench traces results/<run> [--dry-run]}" "${@:2}"
+}
+
+command="${1:-}"; shift || true
+case "$command" in
+  setup) setup ;;
+  seed) load_env; seed ;;
+  run) load_env; run "$@" ;;
+  traces) load_env; traces "$@" ;;
+  *) sed -n '2,11p' "$0" | cut -c3-; exit 1 ;;
+esac

@@ -1,0 +1,35 @@
+
+
+  Called observability 10 times
+
+⏺ Confirmed spend is consistent (trace metadata agent_cost_usd = sum of assistant LLM span costs). Now ranking telecom traces by
+  distinct failed agent tools, excluding successful transfers.
+
+  Called observability 10 times · 1 failed
+
+⏺ I found the three conversations. Four telecom conversations meet all the conditions, and these are the three that cost the most.
+
+  {
+    "traces": [
+      {"trace_id": "09b0002e-c13a-417d-9da7-e0f3176654e7", "spend_usd": 0.610365, "failed_tools": 3},
+      {"trace_id": "42c76915-f1ba-4780-89e8-e2443ae99d07", "spend_usd": 0.488544, "failed_tools": 2},
+      {"trace_id": "f5ffc7d2-66c4-47ca-bcef-a0022886ac2f", "spend_usd": 0.1717463, "failed_tools": 2}
+    ],
+    "note": "All 4000 conversations fall inside the archive window, and 1376 of them are telecom. Spend is the agent_cost_usd value on
+  each trace, which matches that trace's total cost and the sum of its support-agent LLM costs. No span is marked with an error status,
+  so a failure here means a tool call made by the support agent whose output says is_error=true. Calls made by the simulated customer
+  were left out. failed_tools counts distinct tool names. A conversation was excluded if the support agent called
+  transfer_to_human_agents and got 'Transfer successful'. Four conversations qualify; the fourth is
+  ac2910f0-689b-4027-9599-3ec3986039c9 at $0.0726572 with 2 failed tools. Caveat: every failure in the top two conversations is a 'Tool
+  ... not found' error, where the agent called a device tool it didn't have. If those calls don't count as support-agent tool
+  failures, only f5ffc7d2-66c4-47ca-bcef-a0022886ac2f and ac2910f0-689b-4027-9599-3ec3986039c9 qualify, so a third result isn't
+  available. Some 'Speed test failed: No Connection' results and one grant_app_permission 'Error.' message have is_error=false, so they
+  weren't counted. Counting them doesn't change the top three."
+  }
+
+✻ Baked for 1m 59s · done 2:36 PM
+                                                                                                ✔ Update installed · restart to apply
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ Do the same for airline conversations
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)

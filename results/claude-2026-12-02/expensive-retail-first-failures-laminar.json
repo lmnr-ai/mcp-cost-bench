@@ -1,0 +1,53 @@
+{
+  "payload_bytes": 56644,
+  "source": "laminar",
+  "case": "expensive-retail-first-failures",
+  "session": "5d949cc0-6967-4937-9b4c-5a2b73b261bc",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 75.33940112500568,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 19,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 18
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "tools": [
+      {
+        "tool": "find_user_id_by_email",
+        "conversations": 109,
+        "spend_usd": 17.780825
+      },
+      {
+        "tool": "exchange_delivered_order_items",
+        "conversations": 96,
+        "spend_usd": 10.534094
+      },
+      {
+        "tool": "return_delivered_order_items",
+        "conversations": 62,
+        "spend_usd": 7.403891
+      }
+    ],
+    "note": "Covers 1,824 retail conversations (traces with metadata domain = retail) that started in [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z). No span is marked with error status, so a tool error is a TOOL span requested by the assistant whose output has is_error = true. That gives 624 failed calls across 446 conversations, and every output starting with 'Error' is flagged is_error. Each conversation goes to its earliest failed tool call by message_index, with start time as a tiebreak. Message order is used instead of timestamps because parallel tool calls share a timestamp, which put the wrong tool first in 5 conversations. Spend is the whole conversation's recorded support-agent cost (metadata agent_cost_usd, which equals the trace total_cost), not just the failed call. Next by spend: modify_pending_order_items (37 conversations, $6.015950) and get_order_details (74, $3.839505)."
+  },
+  "usage": {
+    "input_tokens": 28,
+    "cache_read_input_tokens": 302371,
+    "cache_creation_input_tokens": 34652,
+    "output_tokens": 6296
+  },
+  "cost": 0.3597662000000001,
+  "model_requests": 14,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

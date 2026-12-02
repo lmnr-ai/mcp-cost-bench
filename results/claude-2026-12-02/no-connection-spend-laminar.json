@@ -1,0 +1,38 @@
+{
+  "payload_bytes": 49445,
+  "source": "laminar",
+  "case": "no-connection-spend",
+  "session": "634b6a72-1c88-48f4-b676-74f2d92b0b21",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 81.42908612501924,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 18,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 17
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "conversations": 179,
+    "spend_usd": 18.3831668,
+    "note": "179 telecom conversations fall in the window [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z) and contain at least one run_speed_test call made by the support agent that returned exactly 'Speed test failed: No Connection.'. There were 299 such failed tests across these conversations; each conversation is counted once, including ones where a later speed test succeeded. Who ran each test comes from the span's requestor attribute. In every telecom trace, the agent's run_speed_test tool calls matched the speed-test spans labeled as run by the agent (662 of 662). There were also 561 failed tests run by the simulated user; those were left out. spend_usd is the full-conversation total_cost summed over the 179 traces, which matches the agent_cost_usd recorded in each trace's metadata. The 179 traces cover 131 distinct (task_id, trial) pairs. Repeated pairs are separate conversations with their own costs, token counts and start times, so each one is counted."
+  },
+  "usage": {
+    "input_tokens": 34,
+    "cache_read_input_tokens": 330134,
+    "cache_creation_input_tokens": 33751,
+    "output_tokens": 7836
+  },
+  "cost": 0.39163780000000004,
+  "model_requests": 16,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

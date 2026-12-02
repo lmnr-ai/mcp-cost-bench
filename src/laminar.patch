@@ -1,0 +1,49 @@
+diff --git a/plot_tau2.py b/plot_tau2.py
+index 2ac18d9..d1b811b 100644
+--- a/plot_tau2.py
++++ b/plot_tau2.py
+@@ -9,7 +9,7 @@ matplotlib.use("Agg")
+ import matplotlib.pyplot as plt
+ from matplotlib.ticker import FuncFormatter, MaxNLocator
+ 
+-NAMES = {"braintrust": "Braintrust", "langfuse": "Langfuse", "langsmith": "LangSmith", "datadog": "Datadog"}
++NAMES = {"laminar": "Laminar", "braintrust": "Braintrust", "langfuse": "Langfuse", "langsmith": "LangSmith", "datadog": "Datadog"}
+ AGENTS = {"codex": "Codex", "claude": "Claude Code"}
+ METRICS = [
+     ("spend_per_correct_usd", "Model spend per correct answer", lambda value: f"${value:.2f}"),
+diff --git a/tau2_mcp_run.py b/tau2_mcp_run.py
+index 725becc..764ee7c 100644
+--- a/tau2_mcp_run.py
++++ b/tau2_mcp_run.py
+@@ -21,6 +21,7 @@ deadline = 600
+ sources = ("braintrust", "langfuse")
+ rates = {"input": 2.0, "read": 0.1, "write": 2.5, "output": 10.0}
+ scope = {
++    "laminar": ["query_laminar_sql", "get_sql_schema"],
+     "braintrust": ["sql_query", "infer_schema", "search_docs", "resolve_object", "list_recent_objects"],
+     "langfuse": [
+         "listObservations",
+@@ -96,7 +97,11 @@ def connection(source):
+                 "OBSERVABILITY_MCP_APP_KEY": os.environ["TAU2_DATADOG_APP_KEY"],
+             },
+         )
+-    if source == "braintrust":
++    if source == "laminar":
++        base = endpoint("LAMINAR_BASE_URL", "https://api.lmnr.ai")
++        url = endpoint("TAU2_LAMINAR_MCP_URL", base + "/v1/mcp")
++        token = "Bearer " + os.environ["LMNR_PROJECT_API_KEY"]
++    elif source == "braintrust":
+         url = endpoint("TAU2_BRAINTRUST_MCP_URL", "https://api.braintrust.dev/mcp")
+         token = "Bearer " + os.environ["BRAINTRUST_API_KEY"]
+     elif source == "langfuse":
+@@ -129,7 +134,9 @@ def agent_env():
+ 
+ 
+ def question_prompt(source, fixture, question):
+-    if source == "braintrust":
++    if source == "laminar":
++        location = "The connected Laminar project contains the support data."
++    elif source == "braintrust":
+         location = f"The support data is in Braintrust project {fixture['projectId']}."
+     elif source == "langfuse":
+         location = "The connected Langfuse project contains the support data."

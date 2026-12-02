@@ -1,0 +1,69 @@
+{
+  "started_at": "2026-12-02T14:13:46.974671+00:00",
+  "configuration": {
+    "agent": "claude",
+    "cli_version": "2.1.332 (Claude Code)",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "code_mode": false,
+    "codex_usd_per_million_tokens": null,
+    "sources": [
+      "laminar"
+    ],
+    "cases": [
+      "matched-model-regressions",
+      "tool-retry-latency-tail",
+      "line-resume-outcomes",
+      "exchange-retry-changed-items",
+      "speed-before-and-after-reboot",
+      "refund-attribution-audit",
+      "no-connection-spend",
+      "no-service-escalations",
+      "retail-task-error-coverage",
+      "concentrated-model-spend",
+      "human-escalation-spend-by-area",
+      "cancellation-after-flight-change",
+      "cancellation-credits-by-payment-method",
+      "repeat-payment-request-errors",
+      "expensive-retail-first-failures",
+      "spend-after-non-delivered-return-error",
+      "redundant-retail-order-lookups",
+      "multi-tool-failures-without-escalation",
+      "wrong-item-return-or-exchange",
+      "multiple-cancellations"
+    ],
+    "archive_sha256": "7b228947d3c90719fb4107ec501064edaa27ee21ea6ac72689eb417928e6aae9",
+    "cohort_sha256": "a89f06af06257f9f6852dba7898eda52079fb5aacc21b97ea972ae0a0eec33d1",
+    "fixtures": {
+      "laminar": {
+        "from": "2026-11-30T07:41:13.030Z",
+        "to": "2026-11-30T16:04:32.489Z",
+        "sha256": "7b228947d3c90719fb4107ec501064edaa27ee21ea6ac72689eb417928e6aae9",
+        "cohortSha256": "a89f06af06257f9f6852dba7898eda52079fb5aacc21b97ea972ae0a0eec33d1",
+        "traces": 4000,
+        "spans": 133062
+      }
+    },
+    "available_tools": {
+      "laminar": [
+        "add_trace_tags",
+        "ask_agent",
+        "create_llm_profile",
+        "create_signal",
+        "delete_llm_profile",
+        "delete_signal",
+        "get_llm_profile",
+        "get_signal",
+        "get_sql_schema",
+        "get_trace_context",
+        "list_llm_profiles",
+        "list_projects",
+        "list_signal_versions",
+        "list_signals",
+        "query_laminar_sql",
+        "update_llm_profile",
+        "update_signal"
+      ]
+    }
+  }
+}

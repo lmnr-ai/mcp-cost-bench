@@ -1,0 +1,35 @@
+
+  Called observability 7 times
+
+⏺ I got a result of 112 conversations, 143 extra lookups, and about $31.51. Before reporting it, I'm checking whether the 1,824 retail
+  traces really reduce to 456 unique task/trial pairs, in case there are duplicates. · summary
+
+  Called observability 2 times
+
+⏺ I counted 112 retail conversations where the support agent successfully looked up the same order more than once, with 143 lookups
+  beyond the first, costing $31.51 in agent spend.
+
+  1. Lookups counted: the agent made 5,010 order lookups (get_order_details) across 1,824 retail conversations, and all were requested
+     by the agent itself. 119 of them returned "Error: Order not found", so I left them out. That leaves 4,891 successful lookups.
+  2. Repeats: I grouped the successful lookups by conversation and order. Wherever the same order came back more than once, each lookup
+     after the first counts as additional. On successful lookups the order ID sent always matched the one returned, so ID formatting
+     didn't affect the grouping.
+  3. Spend: this is the full recorded cost of those 112 conversations. The trace cost, the agent_cost_usd metadata and the sum of the
+     agent's model calls all agree.
+
+  Each trace is one conversation, because no session IDs were recorded. The retail traces cover only 456 unique task/trial pairs, but
+  that's because each pair was run once with each of four models. They are separate conversations, not duplicates.
+
+  {"conversations":112,"additional_lookups":143,"spend_usd":31.509822,"note":"Retail conversations (traces) starting in the archive
+  window; each trace is one conversation (no session IDs recorded; 456 task/trial pairs run once with each of 4 models = 1,824
+  conversations). Counted get_order_details calls made by the support agent that succeeded; the 119 lookups returning 'Error: Order not
+  found' were excluded. Grouped by conversation and the order ID returned; each successful lookup after the first per conversation and
+  order counts as additional. Spend is the full recorded cost of the 112 conversations (USD), the same from trace total_cost,
+  agent_cost_usd metadata and the sum of the agent's LLM calls."}
+
+✻ Churned for 1m 7s · done 2:34 PM
+                                                                                                ✔ Update installed · restart to apply
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)

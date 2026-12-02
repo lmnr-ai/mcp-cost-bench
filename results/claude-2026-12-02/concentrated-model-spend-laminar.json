@@ -1,0 +1,38 @@
+{
+  "payload_bytes": 45552,
+  "source": "laminar",
+  "case": "concentrated-model-spend",
+  "session": "eeffb150-8e32-4ffe-9614-a1720cd57276",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 40.73824204099947,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 15,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 14
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "conversations": 20,
+    "spend_usd": 0.1337208,
+    "note": "Each of the 4,000 traces in the window is one support conversation: 800 airline, 1,824 retail and 1,376 telecom. Each conversation's total is the sum of total_cost over all its support-agent model calls. All 55,261 model calls are 'assistant-message' LLM spans with role=assistant, they all fall inside the window, and their costs match the trace totals and metadata.agent_cost_usd. No conversation had zero recorded model spend, so none were excluded. In 20 conversations a single model call accounted for at least 50% of the total, and none were close enough to 50% to change the result. Their spend adds up to 0.1337208 USD."
+  },
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 173119,
+    "cache_creation_input_tokens": 26463,
+    "output_tokens": 3820
+  },
+  "cost": 0.2434188,
+  "model_requests": 10,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

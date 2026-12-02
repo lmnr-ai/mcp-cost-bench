@@ -1,0 +1,35 @@
+⏺ Errors are recorded as is_error in the tool output, and support-agent calls are the ones with requestor=assistant. Next I'll split
+  the telecom conversations into the two groups.
+
+  Called observability 2 times
+
+⏺ I found 81 telecom conversations where a support-agent tool call failed. In 28 of them, the tool that failed first later succeeded.
+  In the other 53, it never succeeded after that failure.
+
+  - Who made the call: I only counted tool calls marked as made by the support agent. Calls made by the simulated customer have no
+    failures recorded, so excluding them doesn't change anything.
+  - What counts as a failure: I used the is_error flag on each tool result. Every span's own status reads "success", so that field
+    isn't useful here.
+  - Order of calls: I put calls in order by message index. Ordering by start time gives the same result.
+  - Duration: I measured from the conversation's first event to its last. In some conversations this runs longer than the top-level
+    span, because messages are logged after that span closes.
+  - Spend: this is the recorded support-agent cost per conversation, totalled for each group.
+
+  The no-later-success group's p95 is pulled up by four very long conversations of about 1,442 to 3,877 seconds.
+
+  {"later_success":{"conversations":28,"p95_seconds":211.267,"spend_usd":3.8744069},"no_later_success":{"conversations":53,"p95_seconds
+  ":1517.191,"spend_usd":10.6606193},"note":"Window [2026-11-30T07:41:13.030Z, 2026-11-30T16:04:32.489Z) UTC; all 1,376 telecom traces
+  fall inside it. Each trace is one conversation, identified by its original full trace ID. Only tool calls made by the support agent
+  count; calls made by the simulated customer have no recorded failures. A failure is a tool result with is_error=true; every span
+  status reads 'success', so it was not used. Calls are put in order by message index, with start time as tie-break; ordering by start
+  time gives the same groups. A conversation is in later_success if the tool that failed first has at least one later successful call
+  with the same name. End-to-end duration is the trace duration, from the first span start to the last span end, which in some traces
+  runs past the top-level span. p95 is nearest-rank: rank 27 of 28 and rank 51 of 53. Spend is the sum of recorded support-agent cost
+  (trace total_cost, which matches metadata agent_cost_usd). 81 telecom conversations had a failed support-agent tool call."}
+
+✻ Cogitated for 1m 14s · done 2:16 PM
+                                                                                                ✔ Update installed · restart to apply
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)

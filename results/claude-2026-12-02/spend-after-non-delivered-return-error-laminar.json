@@ -1,0 +1,40 @@
+{
+  "payload_bytes": 48269,
+  "source": "laminar",
+  "case": "spend-after-non-delivered-return-error",
+  "session": "fd382e48-e7ad-45bc-ac78-e2bb4cad6c06",
+  "benchmark_run_id": "a770b63d-84e1-4c45-a804-5fab35c9e58f",
+  "seconds": 46.747411833988735,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 12,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_laminar_sql": 11
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 3184,
+  "answer": {
+    "trace_id": "5cc63438-5f26-4652-98f2-02accac90640",
+    "order_id": "#W2417020",
+    "spend_usd": 0.417483,
+    "spend_after_error_usd": 0.113271,
+    "note": "Of the 19 retail conversations where the support agent's return_delivered_order_items call returned 'Error: Non-delivered order cannot be returned', this one has the highest recorded support-agent spend (next highest is 0.404592, so there is no tie). The error occurs only once in this trace, at 2026-11-30T12:04:41.102Z (message 29). spend_usd is the total of all 19 support-agent generations and matches both the trace total_cost and the agent_cost_usd metadata. spend_after_error_usd is the sum of the 4 generations after the error (messages 30, 32, 34 and 36); ordering by timestamp or by message position gives the same result. All requested values were available."
+  },
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 150700,
+    "cache_creation_input_tokens": 27396,
+    "output_tokens": 3993
+  },
+  "cost": 0.24706000000000003,
+  "model_requests": 10,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}
